@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" width="1200" height="1800">
+  <defs>
+    <linearGradient id="sky-akane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E162B"/>
+      <stop offset="32%" stop-color="#6B2438"/>
+      <stop offset="65%" stop-color="#D94B38"/>
+      <stop offset="88%" stop-color="#F4A259"/>
+      <stop offset="100%" stop-color="#FFE3B3"/>
+    </linearGradient>
+
+    <radialGradient id="sun-core" cx="56%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#FFF5DE"/>
+      <stop offset="18%" stop-color="#FFE3B3"/>
+      <stop offset="45%" stop-color="#F4A259" stop-opacity="0.88"/>
+      <stop offset="78%" stop-color="#D94B38" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#1E162B" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="beam-grad" x1="0.55" y1="0.25" x2="0.25" y2="0.95">
+      <stop offset="0%" stop-color="#FFE3B3" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#F4A259" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D94B38" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0.5" y1="0.4" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#3E1E32"/>
+      <stop offset="42%" stop-color="#22142B"/>
+      <stop offset="100%" stop-color="#120C1A"/>
+    </linearGradient>
+
+    <linearGradient id="wall-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#160F21"/>
+      <stop offset="100%" stop-color="#2D1D3A"/>
+    </linearGradient>
+
+    <linearGradient id="wall-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#33203E"/>
+      <stop offset="100%" stop-color="#140D1F"/>
+    </linearGradient>
+
+    <linearGradient id="sea-reflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4A259"/>
+      <stop offset="45%" stop-color="#9E2A22"/>
+      <stop offset="100%" stop-color="#1E162B"/>
+    </linearGradient>
+
+    <linearGradient id="skin-lit" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE0D0"/>
+      <stop offset="65%" stop-color="#EAB6A3"/>
+      <stop offset="100%" stop-color="#B87670"/>
+    </linearGradient>
+
+    <linearGradient id="skin-shadow" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4C7B4"/>
+      <stop offset="45%" stop-color="#C98A82"/>
+      <stop offset="100%" stop-color="#5B3646"/>
+    </linearGradient>
+
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="beam-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+
+    <clipPath id="win-clip-1">
+      <polygon points="55,140 205,295 205,785 55,860"/>
+    </clipPath>
+    <clipPath id="win-clip-2">
+      <polygon points="235,325 345,440 345,795 235,840"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Sky Visible Outside Doorway -->
+  <rect width="1200" height="1800" fill="url(#sky-akane)"/>
+
+  <!-- Layered Sunset Clouds -->
+  <g opacity="0.72">
+    <path d="M0,420 Q240,360 480,410 T960,370 T1200,400 L1200,560 L0,560 Z" fill="#8C2B36" opacity="0.55"/>
+    <path d="M120,520 Q360,470 620,515 T1180,490 L1200,660 L0,660 Z" fill="#D94B38" opacity="0.45"/>
+    <ellipse cx="670" cy="480" rx="460" ry="70" fill="#F4A259" opacity="0.32" filter="url(#beam-blur)"/>
+  </g>
+
+  <!-- Sun Disk & Sea Horizon -->
+  <circle cx="665" cy="770" r="320" fill="url(#sun-core)"/>
+  <circle cx="665" cy="770" r="64" fill="#FFF7E6" filter="url(#soft-glow)"/>
+
+  <!-- Distant Sea Behind Doorway -->
+  <rect x="0" y="835" width="1200" height="220" fill="url(#sea-reflect)" opacity="0.9"/>
+  <g fill="#FFE3B3" opacity="0.7">
+    <rect x="615" y="844" width="100" height="4" rx="2"/>
+    <rect x="600" y="858" width="130" height="5" rx="2" opacity="0.8"/>
+    <rect x="585" y="875" width="160" height="5" rx="2" opacity="0.65"/>
+  </g>
+
+  <!-- School Corridor Architecture -->
+  <polygon points="0,0 1200,0 820,470 430,470" fill="#171022"/>
+  <g stroke="#2C1D3B" stroke-width="6">
+    <line x1="120" y1="140" x2="1080" y2="140"/>
+    <line x1="250" y1="270" x2="950" y2="270"/>
+    <line x1="350" y1="380" x2="860" y2="380"/>
+  </g>
+
+  <!-- Left Corridor Wall -->
+  <path d="M0,0 L430,470 L430,1110 L0,1490 Z" fill="url(#wall-left)"/>
+
+  <!-- Cutout Windows Looking Outside to Seaside Hillside, Skybridge & Sunset Sea -->
+  <g>
+    <g clip-path="url(#win-clip-1)">
+      <rect x="50" y="130" width="170" height="750" fill="url(#sky-akane)"/>
+      <circle cx="145" cy="560" r="34" fill="#FFE3B3" opacity="0.88" filter="url(#soft-glow)"/>
+      <rect x="50" y="615" width="170" height="260" fill="url(#sea-reflect)" opacity="0.92"/>
+      <rect x="112" y="624" width="66" height="4" fill="#FFE3B3" opacity="0.8"/>
+      <rect x="102" y="638" width="84" height="4" fill="#FFE3B3" opacity="0.58"/>
+      <path d="M50,735 Q120,680 215,725 L215,870 L50,870 Z" fill="#23142C"/>
+      <rect x="50" y="600" width="170" height="10" fill="#2E1B3B" opacity="0.82"/>
+      <rect x="92" y="610" width="8" height="90" fill="#241530"/>
+    </g>
+
+    <g clip-path="url(#win-clip-2)">
+      <rect x="230" y="320" width="125" height="530" fill="url(#sky-akane)"/>
+      <rect x="275" y="455" width="38" height="190" fill="#24152F"/>
+      <polygon points="270,455 294,415 318,455" fill="#1D1128"/>
+      <circle cx="294" cy="485" r="11" fill="#FFE3B3" opacity="0.85"/>
+      <rect x="230" y="615" width="125" height="240" fill="url(#sea-reflect)" opacity="0.85"/>
+      <path d="M230,715 Q290,695 350,720 L350,850 L230,850 Z" fill="#23142C"/>
+    </g>
+
+    <g stroke="#181024" stroke-width="7" fill="none">
+      <polygon points="55,140 205,295 205,785 55,860"/>
+      <line x1="55" y1="500" x2="205" y2="540"/>
+      <line x1="130" y1="217" x2="130" y2="822"/>
+      <polygon points="235,325 345,440 345,795 235,840"/>
+      <line x1="235" y1="585" x2="345" y2="615"/>
+    </g>
+    <polygon points="48,860 355,795 362,812 48,882" fill="#46263D"/>
+    <polygon points="48,860 355,795 355,801 48,866" fill="#F4A259" opacity="0.72"/>
+  </g>
+
+  <!-- Right Corridor Wall -->
+  <polygon points="1200,0 820,470 820,1110 1200,1490" fill="url(#wall-right)"/>
+  <polygon points="1200,980 820,860 820,1110 1200,1490" fill="#1D1227"/>
+
+  <!-- End Wall & Half-Open West Skybridge Doorway -->
+  <path d="M430,470 L820,470 L820,1110 L430,1110 Z" fill="#21152E"/>
+  <rect x="520" y="535" width="215" height="575" fill="url(#sun-core)"/>
+  <rect x="520" y="535" width="215" height="575" fill="url(#sky-akane)" opacity="0.45"/>
+  <rect x="515" y="530" width="225" height="585" fill="none" stroke="#150D1E" stroke-width="10"/>
+  <polygon points="520,535 592,555 592,1095 520,1110" fill="#1A1124" opacity="0.92"/>
+  <polygon points="535,565 580,578 580,820 535,815" fill="#F4A259" opacity="0.28"/>
+
+  <!-- Corridor Floor -->
+  <polygon points="0,1490 430,1110 820,1110 1200,1490 1200,1800 0,1800" fill="url(#floor-grad)"/>
+  <g stroke="#39213D" stroke-width="2" opacity="0.55">
+    <line x1="470" y1="1110" x2="180" y2="1800"/>
+    <line x1="540" y1="1110" x2="390" y2="1800"/>
+    <line x1="625" y1="1110" x2="600" y2="1800"/>
+    <line x1="710" y1="1110" x2="820" y2="1800"/>
+    <line x1="780" y1="1110" x2="1040" y2="1800"/>
+  </g>
+
+  <!-- Volumetric Sunset Light Shafts -->
+  <polygon points="585,1110 735,1110 1030,1640 310,1640" fill="url(#beam-grad)" opacity="0.58" filter="url(#beam-blur)"/>
+  <polygon points="560,540 735,540 1050,1480 280,1480" fill="url(#beam-grad)" opacity="0.4" filter="url(#beam-blur)"/>
+  <polygon points="100,450 345,510 850,1260 320,1360" fill="url(#beam-grad)" opacity="0.22" filter="url(#beam-blur)"/>
+
+  <!-- FEMALE LEAD: 夕凪 澄 (Natural 7.5-Head Anime Silhouette / Side-Turn Profile at Threshold) -->
+  <g id="heroine-sumi" transform="translate(650, 728)">
+    <!-- Soft Cast Shadow -->
+    <ellipse cx="14" cy="364" rx="34" ry="7" fill="#120C1A" opacity="0.48"/>
+    <ellipse cx="18" cy="130" rx="68" ry="145" fill="#F4A259" opacity="0.18" filter="url(#beam-blur)"/>
+
+    <!-- Flowing Layered Anime Long Hair (Wind-swept Back & Side Locks) -->
+    <path d="M12,14 C-10,20 -26,48 -38,98 C-48,136 -56,170 -50,192 C-34,174 -24,154 -14,132 C-22,162 -16,192 -2,208 C14,176 26,136 32,96 C38,58 34,20 12,14 Z" fill="#1B1329"/>
+    <path d="M-36,102 C-48,136 -52,168 -46,188 C-34,166 -24,148 -18,128 Z" fill="#D94B38" opacity="0.45"/>
+
+    <!-- Slender Legs with Natural Knee Taper, High Socks & Loafers -->
+    <path d="M2,238 L0,295 L8,295 L12,238 Z" fill="url(#skin-lit)"/>
+    <path d="M20,238 L24,295 L32,295 L29,238 Z" fill="#DDA796"/>
+    <path d="M0,293 L-1,352 L8,352 L8,293 Z" fill="#181024"/>
+    <path d="M24,293 L25,352 L34,352 L32,293 Z" fill="#181024"/>
+    <path d="M-6,351 L10,351 L10,360 L-8,360 C-8,355 -7,352 -6,351 Z" fill="#120C1A"/>
+    <path d="M23,351 L38,351 C40,354 40,358 38,360 L23,360 Z" fill="#120C1A"/>
+
+    <!-- Asymmetric Flowing Pleated Skirt -->
+    <path d="M-2,160 L28,160 C38,190 48,225 52,248 C24,256 -12,252 -28,238 C-20,210 -10,185 -2,160 Z" fill="#1D142C"/>
+    <path d="M18,160 L28,160 L52,248 L34,251 Z" fill="#D94B38" opacity="0.35"/>
+
+    <!-- Fitted Tailored School Blazer (Waist Taper + Natural Posture) -->
+    <path d="M-2,68 C6,62 24,62 32,70 L34,116 L30,164 L-4,164 L-6,118 Z" fill="#1E152E"/>
+    <path d="M24,68 L32,70 L34,116 L30,164 L24,164 Z" fill="#F4A259" opacity="0.48"/>
+    <!-- White Collar & Crimson Ribbon -->
+    <polygon points="2,66 22,66 11,94" fill="#FAF0E4" opacity="0.92"/>
+    <path d="M7,88 L15,88 L19,106 L11,101 L4,106 Z" fill="#D94B38"/>
+    <!-- Faded Student ID Tag (J08X) -->
+    <rect x="15" y="112" width="14" height="4.5" rx="1" fill="#F4A259" opacity="0.4"/>
+
+    <!-- Natural Bent Left Arm & Slender Hand Reaching Slightly Out -->
+    <path d="M-3,74 L-22,124 L-34,148 L-24,154 L-10,128 L2,86 Z" fill="#1B1329"/>
+    <path d="M-34,148 C-38,154 -36,162 -30,162 C-26,162 -23,156 -24,152 Z" fill="url(#skin-lit)"/>
+
+    <!-- Slender Neck & Expressive Left-Facing Anime Profile Face -->
+    <path d="M9,48 L19,48 L21,70 L8,70 Z" fill="#E3B39F"/>
+    <!-- Anime Side-Profile Head (Forehead -> Nose Tip -> Gentle Smile -> Chin) -->
+    <path d="M0,18 C-4,24 -4,30 -7,34 C-4,36 -3,38 -3,41 C-2,44 -1,46 1,49 C4,53 12,55 18,52 C26,48 30,36 28,22 C26,10 8,6 0,18 Z" fill="url(#skin-lit)"/>
+    <!-- Sleek Profile Eye (Amber Glint + Curved Lash) -->
+    <path d="M-1,29 Q2,27 6,29" fill="none" stroke="#181024" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="2.5" cy="31" rx="2" ry="2.2" fill="#D94B38"/>
+    <circle cx="2" cy="30.5" r="0.8" fill="#FFE3B3"/>
+    <!-- Soft Profile Smile -->
+    <path d="M-2,43 Q1,44 4,43" fill="none" stroke="#9E2A22" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Layered Anime Hair Crown, Bangs & Rim Glow -->
+    <path d="M-3,22 C-2,4 22,0 30,18 C32,32 26,46 18,54 C20,38 18,26 10,24 C6,28 2,30 -3,28 Z" fill="#1C142B"/>
+    <path d="M18,8 C28,16 32,30 27,44" fill="none" stroke="#FFE3B3" stroke-width="1.8" opacity="0.9"/>
+  </g>
+
+  <!-- MALE LEAD: 夏目 律 (Natural 7.5-Head Anime 3/4 Back-Profile with Camera & Blazer) -->
+  <g id="hero-ritsu" transform="translate(335, 725)">
+    <!-- Soft Corridor Floor Shadow -->
+    <ellipse cx="52" cy="468" rx="54" ry="10" fill="#120C1A" opacity="0.72"/>
+
+    <!-- Natural Tapered Trousers & Loafers (Slight Stance) -->
+    <path d="M24,256 L16,448 L35,448 L48,256 Z" fill="#130D1D"/>
+    <path d="M54,256 L62,448 L82,448 L76,256 Z" fill="#191126"/>
+    <path d="M13,446 L36,446 L39,460 L9,460 C9,453 11,448 13,446 Z" fill="#0F0916"/>
+    <path d="M61,446 L86,446 C90,450 91,456 89,460 L61,460 Z" fill="#0F0916"/>
+
+    <!-- Tailored Blazer with Tapered Waist & Angled Shoulders -->
+    <path d="M18,74 C36,64 68,64 82,78 L86,154 L84,260 L18,260 L22,158 Z" fill="#171024"/>
+    <!-- Sunset Rim Light Along His Right Shoulder & Arm -->
+    <path d="M72,72 C80,78 86,98 88,142 L88,258 L78,258 L76,115 Z" fill="#F4A259" opacity="0.58"/>
+    <!-- Left Arm Relaxed with Slight Elbow Bend -->
+    <path d="M20,76 L6,152 L14,224 L26,222 L22,154 L30,90 Z" fill="#140D1E"/>
+    <path d="M14,222 C13,230 18,236 24,234 C28,232 28,225 25,221 Z" fill="#C98A82"/>
+    <!-- Crisp White Collar Peek -->
+    <polygon points="56,64 70,70 64,86" fill="#FAF0E4" opacity="0.82"/>
+    <!-- Clear Uniform Student ID Badge: J114 -->
+    <rect x="60" y="118" width="22" height="7.5" rx="1.2" fill="#FFE3B3" opacity="0.92"/>
+    <text x="71" y="123.8" font-family="monospace" font-size="4.6" font-weight="bold" fill="#1E162B" text-anchor="middle">J114</text>
+
+    <!-- Camera Strap & Retro Film Camera Hanging at Hip -->
+    <line x1="30" y1="70" x2="82" y2="200" stroke="#2D1B2E" stroke-width="5.5"/>
+    <rect x="68" y="192" width="32" height="21" rx="3" fill="#120C1A" stroke="#F4A259" stroke-width="1.4"/>
+    <circle cx="84" cy="202.5" r="6.5" fill="#2A1C36" stroke="#FFE3B3" stroke-width="1.2"/>
+
+    <!-- Neck & 3/4 Right-Facing Anime Profile Head -->
+    <path d="M44,50 L58,50 L60,72 L42,72 Z" fill="url(#skin-shadow)"/>
+    <path d="M36,20 C34,42 42,58 58,60 C68,61 73,54 75,46 C77,42 79,38 76,34 C76,22 66,8 50,10 C40,12 37,16 36,20 Z" fill="url(#skin-shadow)"/>
+    <!-- Crisp Right-Facing Profile Eye Hint -->
+    <path d="M67,31 Q71,30 74,32" fill="none" stroke="#181024" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="71" cy="33.5" r="1.6" fill="#1E162B"/>
+    <!-- Tousled Anime Hair Tufts (Spiky Back & Layered Bangs) -->
+    <path d="M26,34 C24,8 54,-6 74,10 C82,18 82,30 76,38 C72,26 64,22 54,24 C46,32 38,44 30,52 L22,48 L27,40 Z" fill="#171024"/>
+    <path d="M68,8 C80,16 84,28 79,38" fill="none" stroke="#FFE3B3" stroke-width="2.2" opacity="0.9"/>
+  </g>
+
+  <!-- Soaring Paper Airplanes -->
+  <g id="paper-planes">
+    <g transform="translate(470, 620) rotate(-22) scale(1.12)">
+      <polygon points="0,18 54,4 22,32 16,22" fill="#FAF0E4"/>
+      <polygon points="16,22 54,4 22,32" fill="#F4A259"/>
+    </g>
+    <g transform="translate(560, 505) rotate(-32) scale(0.72)" opacity="0.88">
+      <polygon points="0,18 54,4 22,32 16,22" fill="#FFE3B3"/>
+      <polygon points="16,22 54,4 22,32" fill="#D94B38"/>
+    </g>
+    <g transform="translate(300, 740) rotate(-14) scale(0.85)" opacity="0.75">
+      <polygon points="0,18 54,4 22,32 16,22" fill="#FAF0E4"/>
+      <polygon points="16,22 54,4 22,32" fill="#F4A259"/>
+    </g>
+  </g>
+
+  <!-- Warm Floating Bokeh Light Particles -->
+  <g fill="#FFE3B3" opacity="0.65">
+    <circle cx="580" cy="610" r="4"/>
+    <circle cx="635" cy="570" r="6" opacity="0.45"/>
+    <circle cx="515" cy="740" r="3.5"/>
+    <circle cx="690" cy="780" r="5" opacity="0.5"/>
+    <circle cx="430" cy="890" r="4.5" opacity="0.4"/>
+    <circle cx="755" cy="910" r="3"/>
+    <circle cx="540" cy="990" r="5.5" opacity="0.35"/>
+  </g>
+
+  <!-- Bottom Shadow Fade -->
+  <rect x="0" y="1280" width="1200" height="520" fill="url(#floor-grad)" opacity="0.86"/>
+</svg>

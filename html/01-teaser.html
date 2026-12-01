@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>茜色17:17｜前導預告款 01 Teaser</title>
+  <link rel="stylesheet" href="../assets/design-system.css" />
+  <style>
+    /* Poster 01 Layout Fine-tuning: Minimalist Suspension & Doorway Light */
+    .art-teaser {
+      background-image:
+        linear-gradient(180deg, rgba(18, 12, 26, 0.22) 0%, rgba(18, 12, 26, 0.02) 45%, rgba(18, 12, 26, 0.85) 86%),
+        url('../assets/kv-01-teaser.png'),
+        url('../assets/scene-01-teaser.svg');
+      background-color: #1E162B;
+    }
+
+    /* Subtle Vertical Doorway Light Shaft Overlay */
+    .light-shaft {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      width: 340px;
+      height: 1120px;
+      transform: translateX(calc(-50% + var(--mx) * 18px)) skewX(-3deg);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 227, 179, 0.02) 0%,
+        rgba(244, 162, 89, 0.16) 38%,
+        rgba(217, 75, 56, 0.12) 72%,
+        transparent 100%
+      );
+      filter: blur(26px);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: shaft-pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes shaft-pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    /* Timeline Notch on Left Edge */
+    .timeline-axis {
+      position: absolute;
+      left: 74px;
+      top: 260px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: rgba(250, 240, 228, 0.36);
+    }
+
+    .timeline-axis .tick {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timeline-axis .tick::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: rgba(250, 240, 228, 0.28);
+    }
+
+    .timeline-axis .tick.active {
+      color: var(--sunbeam-gold);
+      text-shadow: 0 0 14px rgba(244, 162, 89, 0.8);
+    }
+
+    .timeline-axis .tick.active::before {
+      width: 28px;
+      height: 1.5px;
+      background: var(--twilight-amber);
+      box-shadow: 0 0 10px var(--akane-crimson);
+    }
+
+    /* Right-side Poetic Vertical Tagline */
+    .teaser-tagline-wrap {
+      position: absolute;
+      top: 230px;
+      right: 88px;
+      z-index: 10;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .teaser-divider {
+      width: 1px;
+      height: 190px;
+      margin-top: 10px;
+      background: linear-gradient(180deg, var(--twilight-amber), rgba(217, 75, 56, 0.15), transparent);
+    }
+
+    /* Lower Center Title Placement */
+    .teaser-bottom-stack {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 215px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster-stage">
+    <article class="poster-canvas" aria-label="茜色17:17 前導預告海報">
+      <!-- Base Visual + Atmospheric Layers -->
+      <div class="art-layer art-teaser"></div>
+      <div class="light-shaft"></div>
+      <div class="sunset-breathe"></div>
+      <div class="atmos-vignette"></div>
+      <canvas class="dust-canvas" data-density="48" data-mode="rise"></canvas>
+      <div class="film-grain"></div>
+      <div class="editorial-frame"></div>
+
+      <!-- Top Bar -->
+      <header class="top-meta">
+        <span>01 / TEASER POSTER</span>
+        <span class="time-pill"><i class="time-dot"></i>5:17 PM</span>
+        <span>THE SUSPENDED AFTERGLOW</span>
+      </header>
+
+      <!-- Left Timeline Signature -->
+      <aside class="timeline-axis" aria-hidden="true">
+        <span class="tick">17:15</span>
+        <span class="tick">17:16</span>
+        <span class="tick active">17:17 — THRESHOLD</span>
+        <span class="tick">17:18</span>
+      </aside>
+
+      <!-- Vertical Tagline -->
+      <section class="teaser-tagline-wrap">
+        <h2 class="tagline-vertical">十七點十七分，<br />放學後的鐘聲不曾屬於明天。</h2>
+        <div class="teaser-divider"></div>
+      </section>
+
+      <!-- Center-Bottom Title & Lore Motif -->
+      <section class="teaser-bottom-stack">
+        <div class="id-motif">
+          <span>UNIFORM NO.</span>
+          <strong>J1140812</strong>
+          <span>⇄</span>
+          <strong class="faded">J08X░░░</strong>
+        </div>
+
+        <div class="title-lockup">
+          <p class="title-kicker">Where the evening bell stops between two worlds</p>
+          <h1 class="movie-title-zh">茜色<span class="title-time">17:17</span></h1>
+          <p class="movie-title-en">AKANE 17:17</p>
+        </div>
+
+        <p class="tagline-sub">當舊校舍的鐘聲停在黃昏，不該相遇的兩段時間開始重疊。</p>
+      </section>
+
+      <!-- Unified Billing Footer -->
+      <footer class="billing-footer">
+        <p class="billing-credits">
+          <strong>原案・監督</strong> 霧島 悠真 ／ <strong>劇本</strong> 橘 栞 ／ <strong>角色設計</strong> 白石 湊 ／ <strong>音樂</strong> 澤野 鈴音 ／ <strong>動畫製作</strong> STUDIO AKANE
+        </p>
+        <p class="billing-release">AUTUMN ROADSHOW</p>
+      </footer>
+    </article>
+  </main>
+
+  <div class="hud-hint">MOVE CURSOR FOR PARALLAX · 2:3 EDITORIAL HTML</div>
+  <script src="../assets/poster-motion.js"></script>
+</body>
+</html>

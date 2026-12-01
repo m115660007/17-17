@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>茜色17:17｜情感特別場款 03 Climax Special</title>
+  <link rel="stylesheet" href="../assets/design-system.css" />
+  <style>
+    /* Poster 03 Layout Fine-tuning: Intimate Sunset Eyes & Dissolving Light */
+    .art-climax {
+      background-image:
+        linear-gradient(90deg, rgba(18, 12, 26, 0.42) 0%, rgba(18, 12, 26, 0.0) 36%, rgba(18, 12, 26, 0.08) 100%),
+        linear-gradient(180deg, rgba(18, 12, 26, 0.2) 0%, transparent 25%, rgba(18, 12, 26, 0.9) 86%),
+        url('../assets/clock-17-17-climax.svg'),
+        url('../assets/kv-03-climax.png'),
+        url('../assets/scene-03-climax.svg');
+      background-color: #1E162B;
+    }
+
+    /* Delicate Clock Ring Silhouette Behind Bottom Lockup */
+    .clock-halo {
+      position: absolute;
+      left: 50%;
+      bottom: 185px;
+      width: 680px;
+      height: 680px;
+      transform: translateX(-50%) rotate(0deg);
+      border-radius: 50%;
+      border: 1px dashed rgba(244, 162, 89, 0.18);
+      pointer-events: none;
+      z-index: 4;
+      animation: halo-spin 64s linear infinite;
+    }
+
+    .clock-halo::after {
+      content: "";
+      position: absolute;
+      inset: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 75, 56, 0.16);
+    }
+
+    @keyframes halo-spin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* Left Margin Vertical Tagline (Keeps Face & Eyes Unobstructed) */
+    .climax-tagline-left {
+      position: absolute;
+      top: 195px;
+      left: 78px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .climax-bell-stamp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--twilight-amber);
+      border: 1px solid rgba(244, 162, 89, 0.42);
+      padding: 6px 12px;
+      background: rgba(18, 12, 26, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Bottom Stack */
+    .climax-bottom-stack {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 205px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster-stage">
+    <article class="poster-canvas" aria-label="茜色17:17 情感特別場海報">
+      <!-- Base Visual + Atmospheric Layers -->
+      <div class="art-layer art-climax"></div>
+      <div class="clock-halo"></div>
+      <div class="sunset-breathe"></div>
+      <div class="atmos-vignette"></div>
+      <canvas class="dust-canvas" data-density="90" data-mode="scatter"></canvas>
+      <div class="film-grain"></div>
+      <div class="editorial-frame"></div>
+
+      <!-- Top Bar -->
+      <header class="top-meta">
+        <span>03 / SPECIAL EDITION</span>
+        <span class="time-pill"><i class="time-dot"></i>5:17 PM</span>
+        <span>7TH BELL TOLLS</span>
+      </header>
+
+      <!-- Left Edge Vertical Copy -->
+      <section class="climax-tagline-left">
+        <span class="climax-bell-stamp">BELL VII / FINAL DUSK</span>
+        <h2 class="tagline-vertical">我看見你眼裡的夕陽，<br />卻抓不住你的時間。</h2>
+      </section>
+
+      <!-- Bottom Title Stack -->
+      <section class="climax-bottom-stack">
+        <div class="id-motif">
+          <span>MEMORIES IN AMBER</span>
+          <strong>J1140812</strong>
+          <span>✕</span>
+          <strong class="faded">J08X▓▓▓</strong>
+        </div>
+
+        <div class="title-lockup">
+          <p class="title-kicker">Before the seventh bell fades into dusk</p>
+          <h1 class="movie-title-zh">茜色<span class="title-time">17:17</span></h1>
+          <p class="movie-title-en">AKANE 17:17</p>
+        </div>
+
+        <p class="tagline-sub">在第七聲鐘響落下以前，連同這場不會結束的黃昏一起忘記我吧。</p>
+      </section>
+
+      <!-- Unified Billing Footer -->
+      <footer class="billing-footer">
+        <p class="billing-credits">
+          <strong>原案・監督</strong> 霧島 悠真 ／ <strong>劇本</strong> 橘 栞 ／ <strong>角色設計</strong> 白石 湊 ／ <strong>音樂</strong> 澤野 鈴音 ／ <strong>動畫製作</strong> STUDIO AKANE
+        </p>
+        <p class="billing-release">SPECIAL SCREENING · LIMITED GIFT</p>
+      </footer>
+    </article>
+  </main>
+
+  <div class="hud-hint">MOVE CURSOR FOR PARALLAX · 2:3 EDITORIAL HTML</div>
+  <script src="../assets/poster-motion.js"></script>
+</body>
+</html>
